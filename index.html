@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Edustack File Structure & Naming Convention</title>
+  <style>
+    :root {
+      --purple: #4b1f78;
+      --purple-light: #efe8f8;
+      --green: #e8f3e5;
+      --green-border: #8db47f;
+      --blue: #e7f0ff;
+      --blue-border: #7aa1de;
+      --lavender: #eee7fb;
+      --lavender-border: #9d83ca;
+      --text: #1f1f2e;
+      --muted: #666;
+      --line: #2f2f2f;
+      --folder: #f7cf4a;
+      --archive: #e5e5e5;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text);
+      background: #faf9fd;
+    }
+
+    .page {
+      max-width: 1800px;
+      margin: 0 auto;
+      padding: 28px;
+    }
+
+    .top-panel {
+      border: 1.5px solid #9d83ca;
+      border-radius: 12px;
+      background: white;
+      padding: 18px 28px;
+      display: grid;
+      grid-template-columns: 1.4fr 0.7fr 0.8fr 1fr;
+      gap: 28px;
+      align-items: stretch;
+      box-shadow: 0 8px 24px rgba(75, 31, 120, 0.08);
+    }
+
+    .label {
+      background: linear-gradient(180deg, #6c3aa0, var(--purple));
+      color: white;
+      font-weight: 700;
+      text-align: center;
+      padding: 10px 16px;
+      border-radius: 6px;
+      margin-bottom: 16px;
+      letter-spacing: 0.02em;
+    }
+
+    .formula-box {
+      border: 1px solid #9d83ca;
+      border-radius: 8px;
+      padding: 22px 18px;
+      font-size: 22px;
+      font-weight: 700;
+      text-align: center;
+      background: #fbfaff;
+    }
+
+    .green-text { color: #0e7b22; }
+    .red-text { color: #bf2600; }
+    .blue-text { color: #0b44c7; }
+
+    .mini-card {
+      border: 1px solid #bca9db;
+      border-radius: 8px;
+      background: #fff;
+      overflow: hidden;
+    }
+
+    .mini-card h3 {
+      margin: 0;
+      background: linear-gradient(180deg, #f3edf9, #fff);
+      color: #1d0854;
+      font-size: 15px;
+      text-align: center;
+      padding: 10px;
+      border-bottom: 1px solid #d9cbea;
+    }
+
+    .mini-card ul {
+      margin: 0;
+      padding: 14px 20px 16px 28px;
+      line-height: 1.55;
+      font-size: 14px;
+    }
+
+    .code-row {
+      display: grid;
+      grid-template-columns: 80px 1fr;
+      gap: 10px;
+      padding: 10px 16px;
+      font-size: 15px;
+      align-items: center;
+    }
+
+    .root {
+      margin: 34px auto 18px;
+      width: 440px;
+      background: linear-gradient(180deg, #6a3a9a, var(--purple));
+      color: white;
+      border-radius: 8px;
+      text-align: center;
+      padding: 16px 20px;
+      font-size: 22px;
+      font-weight: 800;
+      position: relative;
+      box-shadow: 0 8px 20px rgba(75, 31, 120, 0.22);
+    }
+
+    .root span {
+      display: block;
+      font-size: 18px;
+      margin-top: 4px;
+      font-weight: 600;
+    }
+
+    .root::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: -32px;
+      width: 2px;
+      height: 32px;
+      background: var(--line);
+    }
+
+    .main-branches {
+      display: grid;
+      grid-template-columns: 1.2fr 0.85fr 1.15fr;
+      gap: 38px;
+      margin-top: 42px;
+      position: relative;
+    }
+
+    .branch {
+      position: relative;
+    }
+
+    .branch-title {
+      width: fit-content;
+      min-width: 260px;
+      margin: 0 auto 22px;
+      border-radius: 8px;
+      padding: 14px 22px;
+      text-align: center;
+      font-weight: 800;
+      position: relative;
+      border: 1.5px solid;
+      box-shadow: 0 5px 12px rgba(0,0,0,0.06);
+    }
+
+    .branch-title small {
+      display: block;
+      font-weight: 500;
+      margin-top: 6px;
+    }
+
+    .business .branch-title,
+    .business .folder-card { background: var(--green); border-color: var(--green-border); }
+
+    .customers .branch-title,
+    .customers .folder-card { background: var(--lavender); border-color: var(--lavender-border); }
+
+    .platform .branch-title,
+    .platform .folder-card { background: var(--blue); border-color: var(--blue-border); }
+
+    .subgrid {
+      display: grid;
+      gap: 12px;
+      align-items: stretch;
+    }
+
+    .business .subgrid { grid-template-columns: repeat(7, 1fr); }
+    .customers .subgrid { grid-template-columns: repeat(3, 1fr); }
+    .platform .subgrid { grid-template-columns: repeat(5, 1fr); }
+
+    .folder-card {
+      min-height: 420px;
+      border: 1.3px solid;
+      border-radius: 8px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      background: white;
+    }
+
+    .folder-head {
+      padding: 13px 8px;
+      text-align: center;
+      font-weight: 800;
+      font-size: 14px;
+      min-height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 1px solid rgba(0,0,0,0.12);
+      background: rgba(255,255,255,0.35);
+    }
+
+    .folder-list {
+      list-style: none;
+      padding: 16px 12px;
+      margin: 0;
+      flex: 1;
+    }
+
+    .folder-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+      margin-bottom: 14px;
+      font-size: 12px;
+      line-height: 1.3;
+    }
+
+    .folder-icon {
+      width: 17px;
+      height: 13px;
+      background: var(--folder);
+      border: 1.4px solid #9b7800;
+      border-radius: 2px;
+      flex: 0 0 auto;
+      margin-top: 1px;
+      position: relative;
+    }
+
+    .folder-icon::before {
+      content: "";
+      position: absolute;
+      top: -5px;
+      left: 1px;
+      width: 8px;
+      height: 5px;
+      background: #ffdf72;
+      border: 1.4px solid #9b7800;
+      border-bottom: none;
+      border-radius: 2px 2px 0 0;
+    }
+
+    .archive {
+      margin: 12px;
+      padding: 10px;
+      border: 1px solid #a9a9a9;
+      border-radius: 6px;
+      background: var(--archive);
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .placeholder {
+      border: 1px solid #9d83ca;
+      border-radius: 5px;
+      padding: 6px;
+      background: #f9f6ff;
+      text-align: center;
+      font-weight: 700;
+      justify-content: center;
+    }
+
+    .note-strip {
+      grid-column: 1 / -1;
+      border: 1.5px dashed #9d83ca;
+      border-radius: 8px;
+      background: #fbf8ff;
+      padding: 14px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .bottom-panels {
+      display: grid;
+      grid-template-columns: 0.8fr 1.2fr 1.3fr;
+      gap: 32px;
+      margin: 30px 70px 0;
+    }
+
+    .bottom-card {
+      border: 1.3px solid #bca9db;
+      background: white;
+      border-radius: 10px;
+      padding: 20px 26px;
+      box-shadow: 0 5px 16px rgba(75, 31, 120, 0.07);
+    }
+
+    .bottom-card h3 {
+      margin-top: 0;
+      color: #32106a;
+      font-size: 17px;
+    }
+
+    .bottom-card ul {
+      margin: 0;
+      padding-left: 20px;
+      line-height: 1.75;
+      font-size: 14px;
+    }
+
+    .legend-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin: 18px 0;
+      font-size: 14px;
+    }
+
+    @media (max-width: 1200px) {
+      .top-panel,
+      .main-branches,
+      .bottom-panels { grid-template-columns: 1fr; }
+      .business .subgrid,
+      .customers .subgrid,
+      .platform .subgrid { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+      .bottom-panels { margin: 30px 0 0; }
+      .root { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="top-panel" aria-label="Naming convention summary">
+      <div>
+        <div class="label">FILE NAMING CONVENTION</div>
+        <div class="formula-box">
+          ES.<span class="green-text">[FolderCode]</span>. [Document Name]. <span class="red-text">[DRAFT]</span> <span class="blue-text">V[X.X]</span>.[ext]
+        </div>
+      </div>
+
+      <div class="mini-card">
+        <h3>FOLDER CODES</h3>
+        <div class="code-row"><strong class="green-text">ES.Bus.</strong><span>01. Business</span></div>
+        <div class="code-row"><strong class="blue-text">ES.Cust.</strong><span>02. Customers</span></div>
+        <div class="code-row"><strong class="blue-text">ES.Plat.</strong><span>03. Platform & Content</span></div>
+      </div>
+
+      <div class="mini-card">
+        <h3>VERSIONING RULES</h3>
+        <ul>
+          <li>First published version — V1.0</li>
+          <li>Minor edit — V1.1</li>
+          <li>Major rewrite — V2.0</li>
+          <li>Work in progress — DRAFT V1.0</li>
+          <li>Superseded files move to _Archive</li>
+        </ul>
+      </div>
+
+      <div class="mini-card">
+        <h3>EXAMPLES</h3>
+        <ul>
+          <li><strong class="green-text">ES.Bus.</strong> Sales Strategy. V1.0.docx</li>
+          <li><strong class="green-text">ES.Bus.</strong> Production Framework. <span class="red-text">DRAFT</span> V1.0.docx</li>
+          <li><strong class="blue-text">ES.Cust.</strong> Proposal Template Full Pathway. V1.0.docx</li>
+          <li><strong class="blue-text">ES.Plat.</strong> Critical Thinking Module 3 Script. V1.1.docx</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="root">
+      EDUSTACK SHAREPOINT
+      <span>File Structure</span>
+    </section>
+
+    <section class="main-branches" aria-label="Folder structure flowchart">
+      <div class="branch business">
+        <div class="branch-title">01. BUSINESS<small>All internal operations</small></div>
+        <div class="subgrid">
+          <article class="folder-card"><div class="folder-head">01.1<br>Processes & Procedures</div><ul class="folder-list"><li><span class="folder-icon"></span>SOPs & Workflow Guides</li><li><span class="folder-icon"></span>AI Processes & Procedures</li><li><span class="folder-icon"></span>Quality Assurance</li><li><span class="folder-icon"></span>Internal Reference Docs</li><li><span class="folder-icon"></span>Templates</li></ul><div class="archive">_Archive</div></article>
+          <article class="folder-card"><div class="folder-head">01.2<br>Services</div><ul class="folder-list"><li><span class="folder-icon"></span>Edustack Platform</li></ul><div class="archive">_Archive</div></article>
+          <article class="folder-card"><div class="folder-head">01.3<br>HR</div><ul class="folder-list"><li><span class="folder-icon"></span>Recruitment & Onboarding</li><li><span class="folder-icon"></span>Performance Management</li><li><span class="folder-icon"></span>Policies & Procedures</li><li><span class="folder-icon"></span>Payroll & Benefits</li></ul><div class="archive">_Archive</div></article>
+          <article class="folder-card"><div class="folder-head">01.4<br>Marketing & Sales</div><ul class="folder-list"><li><span class="folder-icon"></span>Brand & Assets</li><li><span class="folder-icon"></span>Content & Social</li><li><span class="folder-icon"></span>Outreach & Templates</li><li><span class="folder-icon"></span>Sales Strategy & Process</li><li><span class="folder-icon"></span>Add-Value Resources</li><li><span class="folder-icon"></span>Partner & Referral</li></ul><div class="archive">_Archive</div></article>
+          <article class="folder-card"><div class="folder-head">01.5<br>Finance</div><ul class="folder-list"><li><span class="folder-icon"></span>Revenue & Reporting</li><li><span class="folder-icon"></span>Expenses & Invoicing</li><li><span class="folder-icon"></span>Financial Modelling</li></ul><div class="archive">_Archive</div></article>
+          <article class="folder-card"><div class="folder-head">01.6<br>Strategy</div><ul class="folder-list"><li><span class="folder-icon"></span>Strategic Planning</li><li><span class="folder-icon"></span>Market Strategy</li></ul><div class="archive">_Archive</div></article>
+          <article class="folder-card"><div class="folder-head">01.7<br>Governance & Legal</div><ul class="folder-list"><li><span class="folder-icon"></span>Contracts & Agreements</li><li><span class="folder-icon"></span>Policies</li><li><span class="folder-icon"></span>Risk & Compliance</li></ul><div class="archive">_Archive</div></article>
+        </div>
+      </div>
+
+      <div class="branch customers">
+        <div class="branch-title">02. CUSTOMERS<small>Clients, Projects & Archives</small></div>
+        <div class="subgrid">
+          <article class="folder-card"><div class="folder-head">02.1<br>Clients</div><ul class="folder-list"><li class="placeholder">[Client Name]</li><li><span class="folder-icon"></span>Agreements & Contracts</li><li><span class="folder-icon"></span>Correspondence</li><li><span class="folder-icon"></span>Onboarding</li><li><span class="folder-icon"></span>Proposals</li><li><span class="folder-icon"></span>Reports & Outcomes</li></ul></article>
+          <article class="folder-card"><div class="folder-head">02.2<br>Projects</div><ul class="folder-list"><li class="placeholder">[Project Name]</li><li><span class="folder-icon"></span>Project Plan</li><li><span class="folder-icon"></span>Briefing</li><li><span class="folder-icon"></span>Presentations</li><li><span class="folder-icon"></span>Reports</li><li><span class="folder-icon"></span>Results</li><li><span class="folder-icon"></span>Other</li></ul></article>
+          <article class="folder-card"><div class="folder-head">02.3<br>Archived Projects</div><ul class="folder-list"><li class="placeholder">[Project Name]</li><li><span class="folder-icon"></span>Project Plan</li><li><span class="folder-icon"></span>Briefing</li><li><span class="folder-icon"></span>Presentations</li><li><span class="folder-icon"></span>Reports</li><li><span class="folder-icon"></span>Results</li><li><span class="folder-icon"></span>Other</li></ul></article>
+          <div class="note-strip">Use the same structure for each Client or Project. Move completed projects to 02.3 Archived Projects.</div>
+        </div>
+      </div>
+
+      <div class="branch platform">
+        <div class="branch-title">03. PLATFORM & CONTENT<small>LearnWorlds, Content, Production</small></div>
+        <div class="subgrid">
+          <article class="folder-card"><div class="folder-head">03.1<br>LearnWorlds & App</div><ul class="folder-list"><li><span class="folder-icon"></span>Platform Documentation</li></ul><div class="archive">_Archive</div></article>
+          <article class="folder-card"><div class="folder-head">03.2<br>Digital Assets</div><ul class="folder-list"><li><span class="folder-icon"></span>Video</li><li><span class="folder-icon"></span>Audio</li><li><span class="folder-icon"></span>Photography</li></ul><div class="archive">_Archive</div></article>
+          <article class="folder-card"><div class="folder-head">03.3<br>Scripts & Content Writing</div><ul class="folder-list"><li><span class="folder-icon"></span>Critical Thinking</li><li><span class="folder-icon"></span>Embracing Change</li><li><span class="folder-icon"></span>Accountability</li><li><span class="folder-icon"></span>Future Stacks</li><li><span class="folder-icon"></span>Script Content Register</li><li><span class="folder-icon"></span>Annual Capability Plan</li></ul><div class="archive">_Archive</div></article>
+          <article class="folder-card"><div class="folder-head">03.4<br>Production Management</div><ul class="folder-list"><li><span class="folder-icon"></span>Frameworks & Templates</li><li><span class="folder-icon"></span>Run Sheets & Schedules</li><li><span class="folder-icon"></span>Editing & Post-Production</li><li><span class="folder-icon"></span>Production Cycles</li><li><span class="folder-icon"></span>Partner — Impact Producers</li></ul><div class="archive">_Archive</div></article>
+          <article class="folder-card"><div class="folder-head">03.5<br>Contributors</div><ul class="folder-list"><li><span class="folder-icon"></span>Contributor Database</li><li><span class="folder-icon"></span>Prep Guides</li><li><span class="folder-icon"></span>Release Forms</li></ul><div class="archive">_Archive</div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="bottom-panels">
+      <div class="bottom-card">
+        <h3>FOLDER LEGEND</h3>
+        <div class="legend-row"><span class="folder-icon"></span>Active Working Folder</div>
+        <div class="legend-row"><span class="archive">_Archive</span>Superseded Versions</div>
+      </div>
+
+      <div class="bottom-card">
+        <h3>QUICK RULES</h3>
+        <ul>
+          <li>All files live on SharePoint — do not save to desktop.</li>
+          <li>Use the correct folder and naming convention.</li>
+          <li>Add DRAFT before version if work is in progress.</li>
+          <li>Update version for every change.</li>
+          <li>Move old versions to _Archive — never delete.</li>
+          <li>Templates live in 01.1 Processes & Procedures &gt; Templates.</li>
+        </ul>
+      </div>
+
+      <div class="bottom-card">
+        <h3>NOTES</h3>
+        <ul>
+          <li>Do not create new top-level folders without MD approval.</li>
+          <li>Every folder includes an _Archive for superseded versions.</li>
+          <li>The EA maintains the file library. The MD approves structural changes.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
